@@ -5,8 +5,15 @@
 		<atom:link href="https://blog.pavelrampas.cz/rss.xml" rel="self" type="application/rss+xml"/>
 		<link>https://blog.pavelrampas.cz</link>
 		<description>Pájovo osobní blog o všem možném. Prostě co mě zrovna napadne.</description>
-		<lastBuildDate>Sat, 7 Nov 2026 22:00:00 +0000</lastBuildDate>
+		<lastBuildDate>Sun, 13 Dec 2026 22:00:00 +0000</lastBuildDate>
 		<language>cs-CZ</language>
+		<item>
+			<title>Sýkora modřinka</title>
+			<link>https://blog.pavelrampas.cz/2026/12/sykora-modrinka/</link>
+			<guid isPermaLink="false">https://blog.pavelrampas.cz/2026/12/sykora-modrinka/</guid>
+			<pubDate>Sun, 13 Dec 2026 22:00:00 +0000</pubDate>
+			<description><![CDATA[Sýkora modřinka]]></description>
+		</item>
 		<item>
 			<title>Kalendář 2027</title>
 			<link>https://blog.pavelrampas.cz/2026/11/kalendar-2027/</link>
@@ -69,13 +76,6 @@
 			<guid isPermaLink="false">https://blog.pavelrampas.cz/2025/07/jak-me-vidi-chatgpt/</guid>
 			<pubDate>Thu, 10 Jul 2025 22:00:00 +0000</pubDate>
 			<description><![CDATA[Chcete vědět co si o vás myslí ChatGPT. Můžete se ho zeptat. Dokonce vám to může ztvárnit i graficky. Stačí tyhle dva dotazy. Nebo nějaké podobné co vás napadnou.]]></description>
-		</item>
-		<item>
-			<title>Třífázové buzení</title>
-			<link>https://blog.pavelrampas.cz/2025/04/trifazove-buzeni/</link>
-			<guid isPermaLink="false">https://blog.pavelrampas.cz/2025/04/trifazove-buzeni/</guid>
-			<pubDate>Mon, 28 Apr 2025 21:00:00 +0000</pubDate>
-			<description><![CDATA[V knize Proč spíme, kterou jsem četl před pár lety, byla pravidla pro lepší spánek, ale nebylo tam popsané jak se lépe budit. Tak jsem si vybudoval svůj systém třífázového buzení.]]></description>
 		</item>
 	</channel>
 </rss>

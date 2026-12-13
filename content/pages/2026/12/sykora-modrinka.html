@@ -1,0 +1,30 @@
+{% import "macros/macros.html" as macros %}
+{% extends "templates/layout.html" %}
+{% block title %}Sýkora modřinka{% endblock title %}
+{% block title_separator %} - {% endblock title_separator %}
+{% block description %}Sýkora modřinka{% endblock description %}
+{% block content %}
+<article>
+    <h2>Sýkora modřinka</h2>
+    <p class="article-meta">
+        <time datetime="2026-12-13">13. 12. 2026</time>
+        <span class="article-meta-separator">|</span>
+        <span class="article-meta-categories">
+            Kategorie:
+            <a href="/kategorie/fotky/">Fotky</a>
+        </span>
+    </p>
+    <p>
+        <a href="/img/2026/12/sykora-modrinka/sykora-modrinka.jpg">
+            <img alt="Sýkora modřinka" src="/img/2026/12/sykora-modrinka/sykora-modrinka-580.jpg" class="img-responsive" width="580" height="456">
+        </a>
+    </p>
+</article>
+{{ macros::navigation(
+    prev_url="/2026/11/kalendar-2027/",
+    prev_text="«&nbsp;Kalendář 2027",
+    next_url="",
+    next_text=""
+) }}
+<section id="comments" class="hide" data-article-id="202612130"></section>
+{% endblock content %}
