@@ -4,7 +4,7 @@ RewriteEngine On
 RewriteCond %{HTTP_HOST} ^www\.(.*)$ [NC]
 RewriteRule ^(.*)$ https://%1/$1 [R=301,L]
 
-RewriteRule ^category/([a-z])+/$ /kategorie/$1/ [L,R=301]
+RewriteRule ^category/([a-z-]+)/$ /kategorie/$1/ [L,R=301]
 RewriteRule ^feed/$ /rss.xml [L,R=301]
 
 RewriteRule ^19-tpb-afk-the-pirate-bay-away-from-keyboard/$ /2013/02/tpb-afk-the-pirate-bay-away-from-keyboard/ [L,R=301]
@@ -21,7 +21,7 @@ RewriteRule ^190-raspberry-pi-navody/$ /2014/02/raspberry-pi-navody/ [L,R=301]
 RewriteRule ^192-jaro-je-tady/$ /2014/03/jaro-je-tady/ [L,R=301]
 RewriteRule ^164-raspberry-pi-napajeni-a-repracky/$ /2013/11/raspberry-pi-napajeni-a-repracky/ [L,R=301]
 RewriteRule ^121-raspberry-pi-wi-fi-tp-link-tl-wn725n-instalace/$ /2013/09/raspberry-pi-wi-fi-tp-link-tl-wn725n-instalace/ [L,R=301]
-RewriteRule ^117-raspberry-pi-pasivni-chlazeni/$ 2013/09/raspberry-pi-pasivni-chlazeni/ [L,R=301]
+RewriteRule ^117-raspberry-pi-pasivni-chlazeni/$ /2013/09/raspberry-pi-pasivni-chlazeni/ [L,R=301]
 RewriteRule ^146-raspberry-pi-krabicka/$ /2013/10/raspberry-pi-krabicka/ [L,R=301]
 RewriteRule ^144-raspberry-pi-raspbian-ssh-sftp-a-putty/$ /2013/10/raspberry-pi-raspbian-ssh-sftp-a-putty/ [L,R=301]
 RewriteRule ^97-raspberry-pi-objednavka/$ /2013/08/raspberry-pi-objednavka/ [L,R=301]
@@ -58,30 +58,18 @@ RewriteRule ^427-kalendar-2024/$ /2023/11/kalendar-2024/ [L,R=301]
 RewriteRule ^439-scitani-na-krmitku-2024/$ /2024/01/scitani-na-krmitku-2024/ [L,R=301]
 
 <IfModule mod_mime.c>
-    AddType application/manifest+json webmanifest
+	AddType application/manifest+json webmanifest
 
-    AddDefaultCharset utf-8
-    AddCharset utf-8 .css
+	AddDefaultCharset utf-8
+	AddCharset utf-8 .css .js .svg
+	AddType "text/css; charset=utf-8" .css
+	AddType "application/javascript; charset=utf-8" .js
+	AddType "application/javascript; charset=utf-8" .svg
 </IfModule>
 
-# expires caching
+# Cache-Control is set below, the Expires header is not needed
 <IfModule mod_expires.c>
-    ExpiresActive On
-    ExpiresByType image/jpg "access plus 6 month"
-    ExpiresByType image/jpeg "access plus 6 month"
-    ExpiresByType image/gif "access plus 6 month"
-    ExpiresByType image/png "access plus 6 month"
-    ExpiresByType text/css "access plus 6 month"
-    ExpiresByType application/pdf "access plus 6 month"
-    ExpiresByType text/x-javascript "access plus 6 month"
-    ExpiresByType application/x-javascript "access plus 6 month"
-    ExpiresByType application/javascript "access plus 6 month"
-    ExpiresByType application/x-shockwave-flash "access plus 6 month"
-    ExpiresByType image/x-icon "access plus 6 month"
-    ExpiresByType image/icon "access plus 3 month"
-    ExpiresByType application/x-ico "access plus 6 month"
-    ExpiresByType application/ico "access plus 6 month"
-    ExpiresDefault "access plus 1 days"
+	ExpiresActive Off
 </IfModule>
 
 # gzip compression
@@ -91,12 +79,10 @@ RewriteRule ^439-scitani-na-krmitku-2024/$ /2024/01/scitani-na-krmitku-2024/ [L,
 
 # Security
 <IfModule mod_headers.c>
-    Header set Cache-Control "max-age=31536000"
+    # Short cache by default (pages, rss.xml, sitemap.xml, redirects), long cache only for the assets listed below.
+    Header set Cache-Control "max-age=180"
     <FilesMatch "\.(php)$">
         Header set Cache-Control "max-age=0"
-    </FilesMatch>
-    <FilesMatch "\.(htm||html)$">
-        Header set Cache-Control "max-age=180"
     </FilesMatch>
     <FilesMatch "\.(css|js|webmanifest|gif|jpeg|jpg|png|pdf|json|ico|icon)$">
         Header set Cache-Control "max-age=31536000, immutable"
